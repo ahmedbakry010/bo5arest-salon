@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوخارست صالون | احجز موعدك الآن</title>
+    <!-- استيراد خط Cairo العربي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0D0E11',
+                            900: '#141519',
+                            800: '#1E2026',
+                            700: '#2A2D35',
+                        },
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59226',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-charcoal-950 text-gray-100 font-cairo antialiased selection:bg-gold-500 selection:text-charcoal-950">
+
+    <!-- صندوق التنبيهات المخصص (بديل alert) -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-md pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+        <div id="toast-box" class="bg-charcoal-800 border-r-4 border-gold-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <span id="toast-icon" class="text-gold-500 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </span>
+            <p id="toast-message" class="text-sm font-semibold"></p>
+        </div>
+    </div>
+
+    <!-- الترويسة الاحترافية (Header) -->
+    <header class="bg-gradient-to-b from-charcoal-900 to-charcoal-950 border-b border-charcoal-800 pt-8 pb-10 px-4 relative overflow-hidden">
+        <!-- زخرفة خلفية خفيفة -->
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+            <!-- الهوية والشعار -->
+            <div class="flex flex-col sm:flex-row items-center text-center sm:text-right gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-charcoal-950 shadow-lg shadow-gold-500/20 shrink-0">
+                    <!-- أيقونة مقص حلاقة SVG -->
+                    <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                        <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                        <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold mb-1.5">
+                        <span>احجز دورك بدون انتظار</span>
+                    </div>
+                    <h1 id="shop-title-display" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">بوخارست صالون</h1>
+                    <p class="text-gray-400 text-sm mt-1">أسلوب عصري، دقة في التفاصيل، وعناية متكاملة</p>
+                </div>
+            </div>
+
+            <!-- تفاصيل سريعة: ساعات العمل والعنوان -->
+            <div class="flex flex-wrap justify-center md:justify-end gap-3 w-full md:w-auto">
+                <div class="bg-charcoal-800/80 border border-charcoal-700/70 rounded-xl px-4 py-2.5 flex items-center gap-3">
+                    <div class="text-gold-500 bg-gold-500/10 p-2 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400">ساعات العمل</p>
+                        <p class="text-sm font-bold text-gray-100">11:00 ص - 4:00 فجراً</p>
+                    </div>
+                </div>
+
+                <div class="bg-charcoal-800/80 border border-charcoal-700/70 rounded-xl px-4 py-2.5 flex items-center gap-3">
+                    <div class="text-gold-500 bg-gold-500/10 p-2 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400">العنوان</p>
+                        <p class="text-sm font-bold text-gray-100">أبوصوير، مول سعادة الدور الثاني، بجوار محلات ظاظا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- العمود الأيمن: خطوات الحجز (الخدمات، الموعد، البيانات) -->
+            <div class="lg:col-span-7 space-y-8">
+
+                <!-- 1. قسم اختيار الخدمات -->
+                <section class="bg-charcoal-900 border border-charcoal-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-gold-500 text-charcoal-950 font-extrabold flex items-center justify-center text-sm">1</span>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold text-white">اختر الخدمات المطلوبة</h2>
+                                <p class="text-xs text-gray-400">يمكنك اختيار خدمة واحدة أو أكثر</p>
+                            </div>
+                        </div>
+                        <span id="selected-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-charcoal-800 text-gold-400 border border-charcoal-700">0 مختارة</span>
+                    </div>
+
+                    <!-- قائمة الخدمات تُولد ديناميكياً عبر JS -->
+                    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </section>
+
+                <!-- 2. قسم اختيار الموعد (التاريخ والوقت) -->
+                <section class="bg-charcoal-900 border border-charcoal-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-8 h-8 rounded-lg bg-gold-500 text-charcoal-950 font-extrabold flex items-center justify-center text-sm">2</span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-white">حدد التاريخ والوقت</h2>
+                            <p class="text-xs text-gray-400">اختر اليوم والفترة الزمنية المناسبة لك</p>
+                        </div>
+                    </div>
+
+                    <!-- اختيار التاريخ -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-300 mb-3">اختر اليوم:</label>
+                        <div class="grid grid-cols-3 gap-2.5 mb-3">
+                            <button type="button" data-date-preset="today" class="date-preset-btn p-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-400 font-bold text-sm text-center transition-all cursor-pointer">
+                                اليوم
+                                <span id="today-label" class="block text-xs font-normal text-gray-300 mt-0.5"></span>
+                            </button>
+                            <button type="button" data-date-preset="tomorrow" class="date-preset-btn p-3 rounded-xl border border-charcoal-700 bg-charcoal-800/60 text-gray-300 hover:border-gray-500 font-bold text-sm text-center transition-all cursor-pointer">
+                                غداً
+                                <span id="tomorrow-label" class="block text-xs font-normal text-gray-400 mt-0.5"></span>
+                            </button>
+                            <label for="custom-date-input" id="custom-date-wrapper" class="p-3 rounded-xl border border-charcoal-700 bg-charcoal-800/60 text-gray-300 hover:border-gray-500 font-bold text-sm text-center transition-all cursor-pointer flex flex-col justify-center items-center">
+                                <span>تاريخ آخر</span>
+                                <span id="custom-date-display" class="block text-xs font-normal text-gray-400 mt-0.5">اختر من التقويم</span>
+                            </label>
+                        </div>
+                        <input type="date" id="custom-date-input" class="w-full bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition-colors">
+                    </div>
+
+                    <!-- اختيار الفترة الزمنية -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-3">اختر الوقت المناسب:</label>
+                        <div id="time-slots-container" class="space-y-4">
+                            <!-- الفترات الزمنية تُولد ديناميكياً -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. قسم بيانات العميل وإعدادات رقم المحل -->
+                <section class="bg-charcoal-900 border border-charcoal-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-8 h-8 rounded-lg bg-gold-500 text-charcoal-950 font-extrabold flex items-center justify-center text-sm">3</span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-white">بياناتك لتأكيد الدور</h2>
+                            <p class="text-xs text-gray-400">أدخل اسمك ورقمك للتواصل عند الحاجة</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="customer-name" class="block text-sm font-semibold text-gray-300 mb-1.5">الاسم الكريم <span class="text-gold-500">*</span></label>
+                                <input type="text" id="customer-name" placeholder="مثال: أحمد محمود" class="w-full bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="customer-phone" class="block text-sm font-semibold text-gray-300 mb-1.5">رقم الجوال <span class="text-gold-500">*</span></label>
+                                <input type="tel" id="customer-phone" dir="ltr" placeholder="010xxxxxxxx" class="w-full bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-3 text-sm text-white text-right placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="customer-notes" class="block text-sm font-semibold text-gray-300 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                            <textarea id="customer-notes" rows="2" placeholder="مثال: حلاقة مع حلاق معين، أو طلب قصة محددة..." class="w-full bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- إعداد سريع لرقم واتساب المحل (قابل للطي والتعديل بسهولة) -->
+                        <div class="pt-2 border-t border-charcoal-800">
+                            <button type="button" id="toggle-shop-settings" class="text-xs text-gray-400 hover:text-gold-400 flex items-center gap-1.5 transition-colors cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>إعدادات صاحب المحل (تعديل رقم واتساب الاستقبال)</span>
+                            </button>
+                            <div id="shop-settings-panel" class="hidden mt-3 p-3.5 rounded-xl bg-charcoal-950 border border-charcoal-800 space-y-2">
+                                <label for="shop-whatsapp-input" class="block text-xs font-semibold text-gold-400">رقم واتساب المحل (بالصيغة الدولية بدون + أو أصفار):</label>
+                                <input type="text" id="shop-whatsapp-input" dir="ltr" class="w-full bg-charcoal-800 border border-charcoal-700 rounded-lg px-3 py-2 text-xs text-white text-left focus:outline-none focus:border-gold-500">
+                                <p class="text-[11px] text-gray-500">مثال لمصر: 201012345678 — مثال للسعودية: 966501234567</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- العمود الأيسر: الملخص الفوري وزر واتساب (Sticky على الشاشات الكبيرة) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-6">
+                <div class="bg-charcoal-900 border-2 border-gold-500/30 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                    <!-- شريط علوي ذهبي -->
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+
+                    <h3 class="text-xl font-extrabold text-white mb-4 flex items-center justify-between">
+                        <span>ملخص الحجز الفوري</span>
+                        <span class="text-xs font-normal text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded-full">مراجعة سريعة</span>
+                    </h3>
+
+                    <!-- تفاصيل الموعد والعميل -->
+                    <div class="space-y-3 text-sm border-b border-charcoal-800 pb-4 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">العميل:</span>
+                            <span id="summary-name" class="font-bold text-white">لم يُحدد بعد</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">التاريخ:</span>
+                            <span id="summary-date" class="font-bold text-gold-400">--</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">الوقت:</span>
+                            <span id="summary-time" class="font-bold text-gold-400">لم يُختر بعد</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">المدة التقريبية:</span>
+                            <span id="summary-duration" class="font-semibold text-gray-200">0 دقيقة</span>
+                        </div>
+                    </div>
+
+                    <!-- قائمة الخدمات المختارة في الملخص -->
+                    <div id="summary-services-list" class="space-y-2 mb-4"></div>
+
+                    <!-- الإجمالي النهائي (ديبوزت 100 ج.م - فودافون كاش) -->
+                    <div class="bg-charcoal-950 rounded-xl p-4 border border-charcoal-800 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <span class="block text-xs font-bold text-white">ديبوزت تأكيد الدور</span>
+                                <span class="text-[11px] text-gray-400">يُخصم من قيمة الخدمة عند الحضور</span>
+                            </div>
+                            <div class="text-left">
+                                <span id="summary-total" class="text-2xl font-extrabold text-gold-400">100</span>
+                                <span id="currency-label" class="text-sm font-bold text-gold-500 mr-1">ج.م</span>
+                            </div>
+                        </div>
+                        <div class="pt-2.5 border-t border-charcoal-800/80 text-xs text-gray-300 space-y-2">
+                            <p class="text-red-400 font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span>
+                                الدفع عبر فودافون كاش (Vodafone Cash):
+                            </p>
+                            <div class="flex items-center justify-between bg-charcoal-900 border border-charcoal-700 rounded-lg px-3 py-2">
+                                <span dir="ltr" id="vf-cash-number" class="font-extrabold text-sm text-white tracking-wider">01055547772</span>
+                                <button type="button" id="copy-vf-btn" class="text-[11px] font-bold px-2.5 py-1 rounded bg-gold-500/20 text-gold-400 hover:bg-gold-500 hover:text-charcoal-950 transition-colors cursor-pointer">
+                                    نسخ الرقم
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-gray-400">* حوّل 100 ج.م فودافون كاش وأرفق صورة الإيصال في رسالة واتساب لتأكيد دورك.</p>
+                        </div>
+                    </div>
+
+                    <!-- زر تأكيد الحجز عبر واتساب -->
+                    <button type="button" id="whatsapp-confirm-btn" class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1EBE5D] hover:from-[#22c55e] hover:to-[#16a34a] text-charcoal-950 font-extrabold text-base shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2.5 transition-all transform active:scale-[0.99] cursor-pointer">
+                        <!-- أيقونة واتساب SVG -->
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>تأكيد الحجز عبر واتساب</span>
+                    </button>
+
+                    <p class="text-[11px] text-center text-gray-500 mt-3">سيتم فتح تطبيق واتساب برسالة جاهزة لتأكيد دورك فوراً</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- تذييل بسيط -->
+    <footer class="border-t border-charcoal-800/80 py-6 px-4 mt-10 text-center text-xs text-gray-500">
+        <p>© 2026 بوخارست صالون — أبوصوير، مول سعادة الدور الثاني</p>
+    </footer>
+
+    <script>
+        /**
+         * إعدادات الصالون القابلة للتعديل بسهولة
+         */
+        const SALON_CONFIG = {
+            name: "بوخارست صالون",
+            defaultWhatsapp: "201055547772", // رقم واتساب المحل بالصيغة الدولية
+            vodafoneCashNumber: "01055547772",
+            currency: "ج.م",
+            depositAmount: 100,
+            services: [
+                {
+                    id: "haircut",
+                    name: "قص شعر عصري",
+                    desc: "قص وتدريج احترافي مع غسيل وتصفيف",
+                    duration: 30,
+                    badge: "الأكثر طلباً"
+                },
+                {
+                    id: "beard",
+                    name: "تهذيب وحلاقة ذقن",
+                    desc: "تحديد دقيق بالموس مع فوطة ساخنة ومرطب",
+                    duration: 20,
+                    badge: null
+                },
+                {
+                    id: "combo",
+                    name: "باقة كاملة (شعر + ذقن)",
+                    desc: "قص شعر متكامل + تهذيب ذقن + غسيل وتصفيف",
+                    duration: 45,
+                    badge: "باقة مميزة"
+                },
+                {
+                    id: "skincare",
+                    name: "تنظيف بشرة وماسكات",
+                    desc: "تنظيف عميق بالبخار وماسك الفحم/الذهب",
+                    duration: 30,
+                    badge: null
+                },
+                {
+                    id: "dye",
+                    name: "صبغة شعر أو ذقن",
+                    desc: "تغطية الشيب أو لون عصري بمنتجات آمنة",
+                    duration: 40,
+                    badge: null
+                },
+                {
+                    id: "keratin",
+                    name: "بروتين / فرد وتنعيم",
+                    desc: "علاج وتنعيم الشعر المجعد لنتيجة تدوم طويلاً",
+                    duration: 60,
+                    badge: "عناية فائقة"
+                }
+            ],
+            timePeriods: [
+                {
+                    period: "صباحاً وظهراً",
+                    slots: ["11:00 ص", "11:30 ص", "12:00 م", "12:30 م", "01:00 م", "01:30 م", "02:00 م", "02:30 م"]
+                },
+                {
+                    period: "عصراً ومساءً",
+                    slots: ["03:00 م", "04:00 م", "05:00 م", "06:00 م", "07:00 م", "08:00 م", "09:00 م", "10:00 م", "11:00 م"]
+                },
+                {
+                    period: "سهرة وفجراً (حتى 4:00 ص)",
+                    slots: ["12:00 ص", "12:30 ص", "01:00 ص", "01:30 ص", "02:00 ص", "02:30 ص", "03:00 ص", "03:30 ص", "04:00 ص"]
+                }
+            ]
+        };
+
+        // حالة التطبيق (State)
+        const state = {
+            selectedServiceIds: new Set(["haircut"]), // خدمة افتراضية مختارة لتوضيح التجربة
+            selectedDateISO: "",
+            selectedDateFormatted: "",
+            selectedTime: "",
+            customerName: "",
+            customerPhone: "",
+            customerNotes: "",
+            shopWhatsapp: SALON_CONFIG.defaultWhatsapp
+        };
+
+        // عناصر DOM
+        const servicesGrid = document.getElementById("services-grid");
+        const timeSlotsContainer = document.getElementById("time-slots-container");
+        const customDateInput = document.getElementById("custom-date-input");
+        const shopWhatsappInput = document.getElementById("shop-whatsapp-input");
+
+        // دالة إظهار الإشعارات الأنيقة (بديل alert)
+        let toastTimeout;
+        function showToast(message, isError = true) {
+            const container = document.getElementById("toast-container");
+            const box = document.getElementById("toast-box");
+            const msgEl = document.getElementById("toast-message");
+            const iconEl = document.getElementById("toast-icon");
+
+            msgEl.textContent = message;
+            if (isError) {
+                box.className = "bg-charcoal-800 border-r-4 border-red-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3";
+                iconEl.className = "text-red-400 shrink-0";
+            } else {
+                box.className = "bg-charcoal-800 border-r-4 border-gold-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3";
+                iconEl.className = "text-gold-400 shrink-0";
+            }
+
+            container.classList.remove("opacity-0", "-translate-y-4");
+            container.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                container.classList.remove("opacity-100", "translate-y-0");
+                container.classList.add("opacity-0", "-translate-y-4");
+            }, 3500);
+        }
+
+        // تنسيق التاريخ بالعربية
+        function formatArabicDate(dateObj) {
+            try {
+                return new Intl.DateTimeFormat("ar-EG", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long"
+                }).format(dateObj);
+            } catch (e) {
+                return dateObj.toISOString().split("T")[0];
+            }
+        }
+
+        function toISODateString(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const day = String(dateObj.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        // تهيئة التواريخ (اليوم وغداً والتقويم)
+        function initDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+
+            const todayISO = toISODateString(today);
+            const tomorrowISO = toISODateString(tomorrow);
+
+            document.getElementById("today-label").textContent = formatArabicDate(today);
+            document.getElementById("tomorrow-label").textContent = formatArabicDate(tomorrow);
+
+            // منع اختيار تاريخ قديم
+            customDateInput.min = todayISO;
+            customDateInput.value = todayISO;
+
+            // تعيين اليوم كافتراضي
+            selectDate(todayISO, `اليوم (${formatArabicDate(today)})`, "today");
+
+            // مستمعات أزرار التاريخ السريعة
+            document.querySelectorAll(".date-preset-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const preset = btn.dataset.datePreset;
+                    if (preset === "today") {
+                        customDateInput.value = todayISO;
+                        selectDate(todayISO, `اليوم (${formatArabicDate(today)})`, "today");
+                    } else if (preset === "tomorrow") {
+                        customDateInput.value = tomorrowISO;
+                        selectDate(tomorrowISO, `غداً (${formatArabicDate(tomorrow)})`, "tomorrow");
+                    }
+                });
+            });
+
+            // مستمع حقل التقويم المخصص
+            customDateInput.addEventListener("change", (e) => {
+                if (!e.target.value) return;
+                const chosen = new Date(e.target.value + "T00:00:00");
+                const formatted = formatArabicDate(chosen);
+                document.getElementById("custom-date-display").textContent = formatted;
+                selectDate(e.target.value, formatted, "custom");
+            });
+        }
+
+        function selectDate(iso, formatted, presetType) {
+            state.selectedDateISO = iso;
+            state.selectedDateFormatted = formatted;
+
+            // تحديث المظهر البصري للأزرار
+            document.querySelectorAll(".date-preset-btn").forEach(btn => {
+                const isActive = btn.dataset.datePreset === presetType;
+                btn.className = isActive
+                    ? "date-preset-btn p-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-400 font-bold text-sm text-center transition-all cursor-pointer"
+                    : "date-preset-btn p-3 rounded-xl border border-charcoal-700 bg-charcoal-800/60 text-gray-300 hover:border-gray-500 font-bold text-sm text-center transition-all cursor-pointer";
+            });
+
+            const customWrapper = document.getElementById("custom-date-wrapper");
+            customWrapper.className = presetType === "custom"
+                ? "p-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-400 font-bold text-sm text-center transition-all cursor-pointer flex flex-col justify-center items-center"
+                : "p-3 rounded-xl border border-charcoal-700 bg-charcoal-800/60 text-gray-300 hover:border-gray-500 font-bold text-sm text-center transition-all cursor-pointer flex flex-col justify-center items-center";
+
+            updateSummary();
+        }
+
+        // رسم بطاقات الخدمات
+        function renderServices() {
+            servicesGrid.innerHTML = "";
+            SALON_CONFIG.services.forEach(service => {
+                const isSelected = state.selectedServiceIds.has(service.id);
+                const card = document.createElement("div");
+                card.className = `p-4 rounded-xl border transition-all cursor-pointer select-none flex flex-col justify-between relative ${
+                    isSelected
+                        ? "border-gold-500 bg-gold-500/10 shadow-md shadow-gold-500/5"
+                        : "border-charcoal-700/80 bg-charcoal-800/50 hover:border-charcoal-600"
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <h3 class="font-bold text-base ${isSelected ? "text-gold-400" : "text-white"}">${service.name}</h3>
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+                                isSelected ? "bg-gold-500 border-gold-500 text-charcoal-950" : "border-charcoal-600 bg-charcoal-900"
+                            }">
+                                ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>' : ""}
+                            </span>
+                        </div>
+                        ${service.badge ? `<span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 mb-2">${service.badge}</span>` : ""}
+                        <p class="text-xs text-gray-400 leading-relaxed mb-3">${service.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-charcoal-700/50 text-xs">
+                        <span class="font-semibold text-gold-400">حسب الاختيار</span>
+                        <span class="text-gray-400 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            ${service.duration} دقيقة
+                        </span>
+                    </div>
+                `;
+
+                card.addEventListener("click", () => {
+                    if (state.selectedServiceIds.has(service.id)) {
+                        state.selectedServiceIds.delete(service.id);
+                    } else {
+                        state.selectedServiceIds.add(service.id);
+                    }
+                    renderServices();
+                    updateSummary();
+                });
+
+                servicesGrid.appendChild(card);
+            });
+        }
+
+        // رسم أزرار الفترات الزمنية
+        function renderTimeSlots() {
+            timeSlotsContainer.innerHTML = "";
+            SALON_CONFIG.timePeriods.forEach(group => {
+                const groupWrapper = document.createElement("div");
+                groupWrapper.innerHTML = `<p class="text-xs font-bold text-gold-400/90 mb-2">${group.period}</p>`;
+
+                const grid = document.createElement("div");
+                grid.className = "grid grid-cols-3 sm:grid-cols-4 gap-2";
+
+                group.slots.forEach(slot => {
+                    const isSelected = state.selectedTime === slot;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.textContent = slot;
+                    btn.className = isSelected
+                        ? "py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gold-500 text-charcoal-950 border border-gold-400 shadow-md shadow-gold-500/20 transition-all cursor-pointer"
+                        : "py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-800/70 text-gray-200 border border-charcoal-700 hover:border-gold-500/50 hover:text-white transition-all cursor-pointer";
+
+                    btn.addEventListener("click", () => {
+                        state.selectedTime = slot;
+                        renderTimeSlots();
+                        updateSummary();
+                    });
+
+                    grid.appendChild(btn);
+                });
+
+                groupWrapper.appendChild(grid);
+                timeSlotsContainer.appendChild(groupWrapper);
+            });
+        }
+
+        // تحديث الملخص الفوري
+        function updateSummary() {
+            const selectedServices = SALON_CONFIG.services.filter(s => state.selectedServiceIds.has(s.id));
+            const totalDuration = selectedServices.reduce((sum, s) => sum + s.duration, 0);
+
+            document.getElementById("selected-count-badge").textContent = `${selectedServices.length} مختارة`;
+            document.getElementById("summary-name").textContent = state.customerName.trim() || "لم يُحدد بعد";
+            document.getElementById("summary-date").textContent = state.selectedDateFormatted || "--";
+            document.getElementById("summary-time").textContent = state.selectedTime || "لم يُختر بعد";
+            document.getElementById("summary-duration").textContent = `${totalDuration} دقيقة`;
+            document.getElementById("summary-total").textContent = SALON_CONFIG.depositAmount;
+            document.getElementById("currency-label").textContent = SALON_CONFIG.currency;
+
+            const listEl = document.getElementById("summary-services-list");
+            if (selectedServices.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-gray-500 italic py-2 text-center bg-charcoal-950/60 rounded-xl">لم تقم باختيار أي خدمة حتى الآن</p>`;
+            } else {
+                listEl.innerHTML = selectedServices.map(s => `
+                    <div class="flex items-center justify-between text-xs bg-charcoal-950/80 px-3 py-2 rounded-lg border border-charcoal-800/80">
+                        <span class="text-gray-200 font-semibold">${s.name}</span>
+                        <span class="text-gray-400">${s.duration} دقيقة</span>
+                    </div>
+                `).join("");
+            }
+        }
+
+        // إرسال الحجز عبر واتساب
+        function handleWhatsAppBooking() {
+            const selectedServices = SALON_CONFIG.services.filter(s => state.selectedServiceIds.has(s.id));
+
+            // التحقق من المدخلات الأساسية
+            if (selectedServices.length === 0) {
+                showToast("يرجى اختيار خدمة واحدة على الأقل.");
+                return;
+            }
+            if (!state.selectedDateFormatted) {
+                showToast("يرجى اختيار تاريخ الحجز.");
+                return;
+            }
+            if (!state.selectedTime) {
+                showToast("يرجى اختيار الوقت المناسب لحجزك.");
+                return;
+            }
+            if (!state.customerName.trim()) {
+                showToast("يرجى إدخال اسمك الكريم.");
+                document.getElementById("customer-name").focus();
+                return;
+            }
+            if (!state.customerPhone.trim()) {
+                showToast("يرجى إدخال رقم الجوال للتواصل.");
+                document.getElementById("customer-phone").focus();
+                return;
+            }
+
+            // تنظيف رقم واتساب المحل
+            const cleanShopPhone = state.shopWhatsapp.replace(/[^\d]/g, "");
+            if (!cleanShopPhone || cleanShopPhone.length < 8) {
+                showToast("رقم واتساب المحل غير صحيح، يرجى مراجعته في الإعدادات.");
+                return;
+            }
+
+            const totalDuration = selectedServices.reduce((sum, s) => sum + s.duration, 0);
+            const servicesText = selectedServices
+                .map((s, idx) => `${idx + 1}. ${s.name}`)
+                .join("\n");
+
+            // تنسيق رسالة واتساب مرتبة واحترافية
+            let message = `*حجز موعد جديد - ${SALON_CONFIG.name}*\n`;
+            message += `━━━━━━━━━━━━━━\n`;
+            message += `*الاسم:* ${state.customerName.trim()}\n`;
+            message += `*رقم الجوال:* ${state.customerPhone.trim()}\n`;
+            message += `*التاريخ:* ${state.selectedDateFormatted}\n`;
+            message += `*الوقت:* ${state.selectedTime}\n`;
+            message += `━━━━━━━━━━━━━━\n`;
+            message += `*الخدمات المطلوبة:*\n${servicesText}\n`;
+            message += `━━━━━━━━━━━━━━\n`;
+            message += `*المدة التقريبية:* ${totalDuration} دقيقة\n`;
+            message += `*ديبوزت تأكيد الحجز:* ${SALON_CONFIG.depositAmount} ${SALON_CONFIG.currency} (فودافون كاش: ${SALON_CONFIG.vodafoneCashNumber})\n`;
+
+            if (state.customerNotes.trim()) {
+                message += `*ملاحظات:* ${state.customerNotes.trim()}\n`;
+            }
+            message += `\nتم تحويل الديبوزت (100 ج.م) فودافون كاش على ${SALON_CONFIG.vodafoneCashNumber} وسأرفق صورة الإيصال الآن لتأكيد الدور.`;
+
+            const whatsappUrl = `https://wa.me/${cleanShopPhone}?text=${encodeURIComponent(message)}`;
+            showToast("جاري تحويلك إلى واتساب لإرسال الحجز...", false);
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // نسخ رقم فودافون كاش
+        function copyVodafoneNumber() {
+            const number = SALON_CONFIG.vodafoneCashNumber;
+            const tempInput = document.createElement("input");
+            tempInput.value = number;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(`تم نسخ رقم فودافون كاش: ${number}`, false);
+            } catch (err) {
+                showToast("تعذر النسخ التلقائي، الرقم هو: " + number, false);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // ربط الأحداث عند تحميل الصفحة
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("shop-title-display").textContent = SALON_CONFIG.name;
+            shopWhatsappInput.value = SALON_CONFIG.defaultWhatsapp;
+
+            initDates();
+            renderServices();
+            renderTimeSlots();
+            updateSummary();
+
+            // زر نسخ رقم فودافون كاش
+            document.getElementById("copy-vf-btn").addEventListener("click", copyVodafoneNumber);
+
+            // مستمعات حقول العميل
+            document.getElementById("customer-name").addEventListener("input", (e) => {
+                state.customerName = e.target.value;
+                updateSummary();
+            });
+
+            document.getElementById("customer-phone").addEventListener("input", (e) => {
+                state.customerPhone = e.target.value;
+            });
+
+            document.getElementById("customer-notes").addEventListener("input", (e) => {
+                state.customerNotes = e.target.value;
+            });
+
+            // مستمع إعدادات رقم واتساب المحل
+            document.getElementById("toggle-shop-settings").addEventListener("click", () => {
+                document.getElementById("shop-settings-panel").classList.toggle("hidden");
+            });
+
+            shopWhatsappInput.addEventListener("input", (e) => {
+                state.shopWhatsapp = e.target.value;
+            });
+
+            // زر التأكيد عبر واتساب
+            document.getElementById("whatsapp-confirm-btn").addEventListener("click", handleWhatsAppBooking);
+        });
+    </script>
+</body>
+</html>
